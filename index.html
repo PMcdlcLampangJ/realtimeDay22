@@ -45,7 +45,7 @@ a{color:inherit}
 .hero h1{font-size:21px;font-weight:700;line-height:1.3}
 .hero .sub{opacity:.88;font-size:14px;margin-top:2px}
 .hero-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.live{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+.live{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
 .dot{width:8px;height:8px;border-radius:50%;background:#5ef08a;box-shadow:0 0 0 0 rgba(94,240,138,.7);animation:pulse 2s infinite}
 .dot.err{background:#ffb4a8;animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,240,138,.6)}70%{box-shadow:0 0 0 8px rgba(94,240,138,0)}100%{box-shadow:0 0 0 0 rgba(94,240,138,0)}}
@@ -103,7 +103,7 @@ a{color:inherit}
 /* Sub tabs */
 .tabs{display:flex;gap:4px;background:var(--card);box-shadow:var(--shadow);border-radius:14px;padding:4px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.tab{flex:1 0 auto;padding:9px 8px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
 .tab.on{background:var(--accent);color:#fff}
 @media (prefers-color-scheme:dark){.tab.on{color:#0b0b0b}}
 .tab .cnt{font-size:11px;background:rgba(127,127,127,.2);border-radius:999px;padding:0 7px;margin-left:4px}
@@ -140,6 +140,24 @@ th{font-weight:600;color:var(--ink2);font-size:12px;background:var(--page)}
 td.l,th.l{text-align:left}
 tr.sec td{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
 tr.tot td{font-weight:700}
+.tbl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tbl-actions{display:flex;gap:6px}
+.tbtn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:600;white-space:nowrap}
+.tbtn .ico{width:15px;height:15px}
+.hint{margin-bottom:6px}
+@media (min-width:760px){.hint{display:none}}
+table.freq{min-width:640px;border-collapse:separate;border-spacing:0}
+table.freq th{border-bottom:1px solid var(--line);vertical-align:middle}
+table.freq th small{display:block;font-weight:400;font-size:10.5px}
+table.freq td.fq{line-height:1.15;border-left:2px solid var(--card)}
+table.freq td.fq b{display:block;font-size:14px}
+table.freq td.fq small{font-size:10.5px;color:var(--ink2)}
+.stick{position:sticky;left:0;z-index:1;background:var(--card);min-width:132px;max-width:150px;box-shadow:1px 0 0 var(--line)}
+th.stick{background:var(--page);z-index:2}
+tr.sec td.stick{background:var(--accent-soft)}
+td.stick .code{color:var(--accent-ink);margin-right:4px}
+td.stick .qt{font-size:12.5px;line-height:1.4}
+@media (min-width:760px){.stick{max-width:none;min-width:280px}}
 
 /* Before / after knowledge */
 .ba{display:grid;grid-template-columns:70px 1fr 44px;gap:8px;align-items:center;font-size:13.5px;margin-top:8px}
@@ -185,18 +203,93 @@ tr.tot td{font-weight:700}
 footer{padding:10px 0 30px;font-size:12.5px;color:var(--ink2)}
 footer .card{font-size:13px}
 .crit{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:8px}
+
+/* ---------- ภาพประกอบ ---------- */
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero::before{width:260px;height:260px;right:-90px;top:-110px}
+.hero::after{width:180px;height:180px;left:-70px;bottom:-90px}
+.hero .wrap{position:relative;z-index:1}
+.hero-main{display:flex;gap:10px;align-items:center}
+.hero-main .txt{flex:1;min-width:0}
+.hero h1{font-size:19.5px}
+.hero-art{flex:0 0 auto;width:108px;height:auto;margin:-6px -4px -6px 0;filter:drop-shadow(0 6px 14px rgba(0,0,30,.25))}
+@media (min-width:640px){.hero-art{width:210px}.hero h1{font-size:26px}}
+.hero-btns{margin-top:14px}
+.ico{width:20px;height:20px;flex:0 0 auto}
+.tile{position:relative;flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 14px -6px var(--g2)}
+.tile .ico{width:28px;height:28px}
+.tile .no{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--card);color:var(--accent-ink);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:var(--shadow)}
+.g0{--g1:#519ced;--g2:#1757ac}.g1{--g1:#2fc4a1;--g2:#00896d}.g2{--g1:#f6a45c;--g2:#d4561c}.g3{--g1:#9a86f0;--g2:#5a3fd0}.g4{--g1:#f08cb4;--g2:#c93b77}
+.kpi{position:relative;overflow:hidden}
+.kpi .k{padding-right:30px}
+.kpi .ki{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:10px;display:grid;place-items:center;background:var(--card);color:var(--accent)}
+.kpi .ki .ico{width:17px;height:17px}
+.sec-head h3{display:flex;align-items:center;gap:10px}
+.sec-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.sec-ic .ico{width:19px;height:19px}
+.ov-band{height:6px;border-radius:6px;margin:-4px 0 14px;background:linear-gradient(90deg,var(--g1),var(--g2));opacity:.9}
+.empty svg{width:170px;max-width:70%;margin:0 auto 10px;display:block}
+.welcome{display:flex;gap:14px;align-items:center}
+.welcome svg{flex:0 0 auto;width:92px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:60;background:var(--good);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.3s;display:flex;gap:8px;align-items:center;white-space:nowrap}
+@media (prefers-color-scheme:dark){.toast{color:#0b0b0b}}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot-art{display:flex;gap:14px;align-items:center}
+.foot-art svg{flex:0 0 auto;width:74px}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-row">
-      <div>
+    <div class="hero-main">
+      <div class="txt">
         <h1 id="title">แดชบอร์ดผลการประเมินรายวิชา</h1>
         <div class="sub" id="subtitle">โครงการอบรม · 22 ธันวาคม 2569</div>
         <div class="live"><span class="dot" id="dot"></span><span id="status">กำลังโหลดข้อมูล…</span></div>
       </div>
+      <!-- ภาพประกอบ: วิทยากรบรรยาย + กระดานกราฟ + แบบประเมิน -->
+      <svg class="hero-art" viewBox="0 0 220 190" aria-hidden="true">
+        <ellipse cx="112" cy="176" rx="92" ry="9" fill="#0b2f63" opacity=".35"/>
+        <!-- กระดาน -->
+        <rect x="58" y="14" width="146" height="98" rx="12" fill="#fff"/>
+        <rect x="58" y="14" width="146" height="18" rx="12" fill="#dcebfd"/>
+        <rect x="58" y="24" width="146" height="8" fill="#dcebfd"/>
+        <circle cx="70" cy="23" r="3" fill="#f47230"/><circle cx="80" cy="23" r="3" fill="#f2a600"/><circle cx="90" cy="23" r="3" fill="#00b894"/>
+        <line x1="72" y1="98" x2="192" y2="98" stroke="#c2d6ee" stroke-width="2"/>
+        <rect x="78" y="74" width="16" height="24" rx="4" fill="#84b9f3"/>
+        <rect x="102" y="62" width="16" height="36" rx="4" fill="#519ced"/>
+        <rect x="126" y="52" width="16" height="46" rx="4" fill="#257de0"/>
+        <rect x="150" y="40" width="16" height="58" rx="4" fill="#1b64be"/>
+        <path d="M80 66 L110 54 L134 44 L170 32" fill="none" stroke="#f47230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="170" cy="32" r="4.5" fill="#f47230"/>
+        <rect x="128" y="112" width="6" height="40" fill="#cfe0f5"/>
+        <!-- คนบรรยาย -->
+        <path d="M22 176 L26 128 Q30 112 44 112 Q58 112 60 128 L64 176 Z" fill="#ffd166"/>
+        <path d="M56 124 Q70 112 86 96" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="88" cy="94" r="5" fill="#f3c7a6"/>
+        <circle cx="43" cy="96" r="14" fill="#f3c7a6"/>
+        <path d="M29 94 Q30 78 45 80 Q58 81 57 95 Q50 86 40 89 Q33 90 29 94Z" fill="#2b2b3d"/>
+        <rect x="30" y="140" width="26" height="4" rx="2" fill="#f2a600"/>
+        <!-- แบบประเมิน -->
+        <g transform="rotate(8 178 140)">
+          <rect x="150" y="104" width="58" height="72" rx="9" fill="#fff"/>
+          <rect x="166" y="99" width="26" height="11" rx="4" fill="#0f4a96"/>
+          <circle cx="163" cy="124" r="5.5" fill="#00b894"/><path d="M160.5 124 l2 2 l3.5 -4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <rect x="173" y="121" width="26" height="5" rx="2.5" fill="#d7e3f2"/>
+          <circle cx="163" cy="141" r="5.5" fill="#00b894"/><path d="M160.5 141 l2 2 l3.5 -4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <rect x="173" y="138" width="20" height="5" rx="2.5" fill="#d7e3f2"/>
+          <circle cx="163" cy="158" r="5.5" fill="#00b894"/><path d="M160.5 158 l2 2 l3.5 -4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <rect x="173" y="155" width="24" height="5" rx="2.5" fill="#d7e3f2"/>
+        </g>
+        <!-- ดาว -->
+        <path d="M30 30 l3.5 7 7.5 1 -5.5 5 1.4 7.5 -6.9 -3.6 -6.9 3.6 1.4 -7.5 -5.5 -5 7.5 -1z" fill="#ffd166"/>
+        <path d="M14 66 l2 4 4.4.6 -3.2 3 .8 4.4 -4 -2.1 -4 2.1 .8 -4.4 -3.2 -3 4.4 -.6z" fill="#ffd166" opacity=".8"/>
+        <circle cx="210" cy="10" r="3" fill="#fff" opacity=".6"/><circle cx="46" cy="58" r="2.5" fill="#fff" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="hero-row">
       <div class="hero-btns">
         <button class="hbtn" id="refreshBtn" aria-label="รีเฟรชข้อมูล">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>รีเฟรช
@@ -217,7 +310,17 @@ footer .card{font-size:13px}
 
 <footer class="wrap">
   <div class="card">
-    <h3>เกณฑ์การแปลผลค่าเฉลี่ย</h3>
+    <div class="foot-art">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="38" fill="var(--accent-soft)"/>
+        <rect x="16" y="50" width="10" height="14" rx="3" fill="var(--s1)"/>
+        <rect x="29" y="42" width="10" height="22" rx="3" fill="var(--s2)"/>
+        <rect x="42" y="34" width="10" height="30" rx="3" fill="var(--s3)"/>
+        <rect x="55" y="24" width="10" height="40" rx="3" fill="var(--s5)"/>
+        <path d="M60 10 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -.8z" fill="#f2a600"/>
+      </svg>
+      <h3>เกณฑ์การแปลผลค่าเฉลี่ย</h3>
+    </div>
     <div class="crit">
       <span>4.51 – 5.00</span><span>มากที่สุด</span>
       <span>3.51 – 4.50</span><span>มาก</span>
@@ -230,6 +333,7 @@ footer .card{font-size:13px}
 </footer>
 
 <div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 /* =========================================================
@@ -249,6 +353,29 @@ const CONFIG = {
   },
   SECTION_SHORT: {"1":"ความรู้/บริการ","2":"เนื้อหาหลักสูตร","3":"วิทยากร"}
 };
+
+/* ---------- ไอคอนและภาพประกอบ ---------- */
+const P = {
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.7.2 4.5 2 5 5"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  book: '<path d="M4 5c3-1.3 5.7-1.3 8 .6 2.3-1.9 5-1.9 8-.6v14c-3-1.3-5.7-1.3-8 .6-2.3-1.9-5-1.9-8-.6z"/><path d="M12 5.6v14"/>',
+  speaker: '<circle cx="8" cy="7" r="3"/><path d="M3 20c0-4 2.2-6.5 5-6.5 1.7 0 3 .8 4 2.2"/><rect x="13" y="4" width="8" height="8" rx="1.5"/><path d="M15.5 9.5l1.5-1.6 1.5 1"/>',
+  support: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>',
+  coins: '<ellipse cx="9" cy="7" rx="6" ry="2.6"/><path d="M3 7v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V7"/><path d="M9 16.2c-3.3 0-6-1.2-6-2.6"/><circle cx="17" cy="16" r="4.5"/><path d="M17 14v4"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+  people: '<circle cx="12" cy="7" r="3.5"/><path d="M5 20c.7-4 3.3-6 7-6s6.3 2 7 6"/>'
+};
+const icon = (n, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.book}</svg>`;
+const SUBJ_ICONS = ["coins", "compass", "target", "bulb", "chart", "book", "people"];
+const SEC_ICON = { "1": ["support", "g1"], "2": ["book", "g0"], "3": ["speaker", "g2"] };
+const subjTile = (s, i) => `<div class="tile g${i % 5}">${icon(SUBJ_ICONS[i % SUBJ_ICONS.length])}<span class="no">${esc(s.no || i + 1)}</span></div>`;
+const ART_EMPTY = `<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="138" rx="70" ry="7" fill="var(--line)"/><circle cx="100" cy="70" r="62" fill="var(--accent-soft)"/><rect x="66" y="26" width="68" height="94" rx="10" fill="var(--card)" stroke="var(--s2)" stroke-width="2"/><rect x="84" y="19" width="32" height="14" rx="5" fill="var(--s4)"/><g fill="var(--line)"><rect x="92" y="50" width="30" height="6" rx="3"/><rect x="92" y="72" width="24" height="6" rx="3"/><rect x="92" y="94" width="28" height="6" rx="3"/></g><g fill="none" stroke="var(--s3)" stroke-width="2.5"><rect x="76" y="47" width="11" height="11" rx="3"/><rect x="76" y="69" width="11" height="11" rx="3"/><rect x="76" y="91" width="11" height="11" rx="3"/></g><circle cx="150" cy="34" r="5" fill="#f2a600"/><circle cx="46" cy="96" r="4" fill="#00b894"/></svg>`;
+const ART_CHAT = `<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="138" rx="70" ry="7" fill="var(--line)"/><circle cx="100" cy="72" r="62" fill="var(--accent-soft)"/><path d="M48 40h76a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H78l-18 14v-14H48a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="var(--s3)"/><g fill="#fff" opacity=".9"><rect x="52" y="56" width="58" height="6" rx="3"/><rect x="52" y="70" width="40" height="6" rx="3"/></g><path d="M150 66h-36a8 8 0 0 0-8 8v24a8 8 0 0 0 8 8h22l14 11v-11a8 8 0 0 0 8-8V74a8 8 0 0 0-8-8z" fill="var(--card)" stroke="var(--s2)" stroke-width="2"/><g fill="var(--s2)"><circle cx="122" cy="86" r="3.5"/><circle cx="134" cy="86" r="3.5"/><circle cx="146" cy="86" r="3.5"/></g></svg>`;
+const ART_WELCOME = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--accent-soft)"/><circle cx="34" cy="40" r="10" fill="#f3c7a6"/><path d="M18 78c1-12 7-20 16-20s15 8 16 20z" fill="var(--s3)"/><circle cx="66" cy="44" r="9" fill="#e0ad87"/><path d="M52 80c1-11 6-18 14-18s13 7 14 18z" fill="#00b894"/><path d="M70 14l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#f2a600"/><circle cx="22" cy="22" r="3" fill="#f47230"/></svg>`;
 
 /* ---------- ตัวช่วย ---------- */
 const $ = s => document.querySelector(s);
@@ -324,7 +451,7 @@ function buildModel(rows) {
     s.recs.push(r);
   });
   const subjects = [...subjMap.values()].sort((a, b) => (parseFloat(a.no) || 999) - (parseFloat(b.no) || 999) || a.name.localeCompare(b.name, "th"));
-  subjects.forEach(s => { s.recs.sort((a, b) => a.ts - b.ts); computeStats(s, items); });
+  subjects.forEach(s => { s.recs.sort((a, b) => a.ts - b.ts || a.k - b.k); computeStats(s, items); });
   return { items, subjects, total: recs.length, people: new Set(recs.map(r => r.id)).size };
 }
 
@@ -381,20 +508,21 @@ function renderChips() {
 function scrollTop() { const y = $(".chips-bar").offsetTop; if (window.scrollY > y) window.scrollTo({ top: y, behavior: "smooth" }); }
 
 function viewOverview(M) {
-  if (!M.subjects.length) return `<div class="card empty">ยังไม่มีผู้ตอบแบบประเมิน<br><span class="small">ข้อมูลจะแสดงอัตโนมัติเมื่อมีผู้ส่งแบบประเมิน</span></div>`;
+  if (!M.subjects.length) return `<div class="card empty">${ART_EMPTY}<b>ยังไม่มีผู้ตอบแบบประเมิน</b><br><span class="small">ข้อมูลจะแสดงอัตโนมัติเมื่อมีผู้ส่งแบบประเมิน</span></div>`;
   const head = `<div class="card">
-    <h2>ภาพรวมการตอบแบบประเมิน</h2>
-    <p class="muted small">ผลประเมินแสดงแยกรายวิชา แตะการ์ดวิชาเพื่อดูความถี่รายข้อและคำตอบรายคน</p>
+    <div class="welcome">${ART_WELCOME}<div><h2>ภาพรวมการตอบแบบประเมิน</h2>
+    <p class="muted small">ผลประเมินแสดงแยกรายวิชา แตะการ์ดวิชาเพื่อดูความถี่รายข้อและคำตอบรายคน</p></div></div>
     <div class="kpis">
-      <div class="kpi"><div class="k">จำนวนวิชา</div><div class="v">${M.subjects.length}</div></div>
-      <div class="kpi"><div class="k">ผู้ตอบ (ไม่ซ้ำคน)</div><div class="v">${M.people} <small>คน</small></div></div>
-      <div class="kpi"><div class="k">แบบประเมินที่ได้รับ</div><div class="v">${M.total} <small>ฉบับ</small></div></div>
-      <div class="kpi"><div class="k">ผู้ตอบมากสุดต่อวิชา</div><div class="v">${Math.max(...M.subjects.map(s => s.recs.length))} <small>คน</small></div></div>
+      <div class="kpi"><span class="ki">${icon("book")}</span><div class="k">จำนวนวิชา</div><div class="v">${M.subjects.length}</div></div>
+      <div class="kpi"><span class="ki">${icon("users")}</span><div class="k">ผู้ตอบ (ไม่ซ้ำคน)</div><div class="v">${M.people} <small>คน</small></div></div>
+      <div class="kpi"><span class="ki">${icon("chat")}</span><div class="k">แบบประเมินที่ได้รับ</div><div class="v">${M.total} <small>ฉบับ</small></div></div>
+      <div class="kpi"><span class="ki">${icon("people")}</span><div class="k">ผู้ตอบมากสุดต่อวิชา</div><div class="v">${Math.max(...M.subjects.map(s => s.recs.length))} <small>คน</small></div></div>
     </div></div>`;
-  const cards = M.subjects.map(s => {
+  const cards = M.subjects.map((s, si) => {
     const gain = s.before != null && s.after != null ? s.after - s.before : null;
-    return `<div class="card ov" data-go="${esc(s.key)}" role="button" tabindex="0">
-      <div class="ov-top"><div class="num">${esc(s.no || "•")}</div>
+    return `<div class="card ov g${si % 5}" data-go="${esc(s.key)}" role="button" tabindex="0">
+      <div class="ov-band"></div>
+      <div class="ov-top">${subjTile(s, si)}
         <div style="flex:1;min-width:0"><h3>${esc(s.name)}</h3>
         <div class="muted small">${esc([...s.when].join(" / ") || "")}</div></div></div>
       <div class="score"><b>${f2(s.mean)}</b><span class="lvl">${level(s.mean)}</span><span class="muted small" style="margin-left:auto">${s.recs.length} คน</span></div>
@@ -409,44 +537,30 @@ function viewSubject(s, M) {
   const gain = s.before != null && s.after != null ? s.after - s.before : null;
   const nCmt = s.recs.filter(r => r.cmt).length;
   const head = `<div class="card">
-    <div class="ov-top"><div class="num">${esc(s.no || "•")}</div>
+    <div class="ov-top">${subjTile(s, M.subjects.indexOf(s))}
       <div style="flex:1;min-width:0"><span class="tag">วิชาที่ ${esc(s.no || "–")}</span>
       <h2 style="margin-top:4px">${esc(s.name)}</h2>
       ${s.spk.size ? `<div class="small">วิทยากร: ${esc([...s.spk].join(", "))}</div>` : ""}
       <div class="muted small">${esc([...s.when].join(" / "))}</div></div></div>
     <div class="kpis">
-      <div class="kpi"><div class="k">ผู้ตอบวิชานี้</div><div class="v">${s.recs.length} <small>คน</small></div></div>
-      <div class="kpi"><div class="k">ความพึงพอใจเฉลี่ย</div><div class="v">${f2(s.mean)}</div><div class="d"><span class="lvl">${level(s.mean)}</span> <span class="muted">S.D. ${f2(s.sd)}</span></div></div>
-      <div class="kpi"><div class="k">ความรู้ก่อน → หลัง</div><div class="v" style="font-size:20px">${f2(s.before)} → ${f2(s.after)}</div>
+      <div class="kpi"><span class="ki">${icon("users")}</span><div class="k">ผู้ตอบวิชานี้</div><div class="v">${s.recs.length} <small>คน</small></div></div>
+      <div class="kpi"><span class="ki">${icon("star")}</span><div class="k">ความพึงพอใจเฉลี่ย</div><div class="v">${f2(s.mean)}</div><div class="d"><span class="lvl">${level(s.mean)}</span> <span class="muted">S.D. ${f2(s.sd)}</span></div></div>
+      <div class="kpi"><span class="ki">${icon("bulb")}</span><div class="k">ความรู้ก่อน → หลัง</div><div class="v" style="font-size:20px">${f2(s.before)} → ${f2(s.after)}</div>
         ${gain != null ? `<div class="d ${gain > 0 ? "up" : "muted"}">${gain > 0 ? "▲" : gain < 0 ? "▼" : "•"} ${gain >= 0 ? "+" : ""}${f2(gain)}</div>` : ""}</div>
-      <div class="kpi"><div class="k">ข้อเสนอแนะ</div><div class="v">${nCmt} <small>ความเห็น</small></div></div>
+      <div class="kpi"><span class="ki">${icon("chat")}</span><div class="k">ข้อเสนอแนะ</div><div class="v">${nCmt} <small>ความเห็น</small></div></div>
     </div></div>`;
-  const tabs = [["items", "ความถี่รายข้อ"], ["people", "รายคน", s.recs.length], ["demo", "ข้อมูลผู้ตอบ"], ["cmt", "ข้อเสนอแนะ", nCmt]];
+  const tabs = [["items", "รายข้อ"], ["table", "ตาราง"], ["people", "รายคน", s.recs.length], ["demo", "ผู้ตอบ"], ["cmt", "ความเห็น", nCmt]];
   const tabHtml = `<div class="tabs">${tabs.map(([k, l, c]) => `<button class="tab ${state.tab === k ? "on" : ""}" data-t="${k}">${l}${c != null ? `<span class="cnt">${c}</span>` : ""}</button>`).join("")}</div>`;
-  const body = state.tab === "people" ? tabPeople(s, M) : state.tab === "demo" ? tabDemo(s) : state.tab === "cmt" ? tabCmt(s) : tabItems(s);
+  const body = state.tab === "table" ? tabTable(s) : state.tab === "people" ? tabPeople(s, M) : state.tab === "demo" ? tabDemo(s) : state.tab === "cmt" ? tabCmt(s) : tabItems(s);
   return head + tabHtml + body;
 }
 
 const legendHtml = () => `<div class="legend">${[5, 4, 3, 2, 1].map(v => `<span><i class="b${v}"></i>${v} ${LEVELS[v]}</span>`).join("")}</div>`;
 
 function tabItems(s) {
-  if (!s.recs.length) return `<div class="card empty">ยังไม่มีข้อมูล</div>`;
-  const tools = `<div class="card toolbar">${legendHtml()}<div class="seg"><button data-m="bars" class="${state.mode === "bars" ? "on" : ""}">กราฟ</button><button data-m="table" class="${state.mode === "table" ? "on" : ""}">ตาราง</button></div></div>`;
+  if (!s.recs.length) return `<div class="card empty">${ART_EMPTY}ยังไม่มีข้อมูล</div>`;
+  const tools = `<div class="card toolbar">${legendHtml()}<button class="tbtn" data-t2="table">${icon("chart")} ดูแบบตาราง</button></div>`;
   const secs = [...new Set(s.item.map(i => i.sec))];
-  if (state.mode === "table") {
-    let rows = "";
-    secs.forEach(sec => {
-      const ss = s.sections.find(x => x.sec === sec);
-      rows += `<tr class="sec"><td class="l" colspan="7">${esc(CONFIG.SECTION_NAMES[sec] || "ส่วนที่ " + sec)}</td><td>${ss ? f2(ss.mean) : ""}</td><td>${ss ? f2(ss.sd) : ""}</td><td>${ss ? level(ss.mean) : ""}</td></tr>`;
-      s.item.filter(i => i.sec === sec).forEach(i => {
-        rows += `<tr><td class="l"><b>${i.code}</b> ${esc(i.text)}</td>${[5, 4, 3, 2, 1].map(v => `<td>${i.freq[v]}</td>`).join("")}<td>${i.n}</td><td><b>${f2(i.mean)}</b></td><td>${f2(i.sd)}</td><td>${level(i.mean)}</td></tr>`;
-      });
-    });
-    rows += `<tr class="tot"><td class="l" colspan="7">รวมทุกด้าน (ไม่รวมข้อ 1.1–1.2)</td><td>${f2(s.mean)}</td><td>${f2(s.sd)}</td><td>${level(s.mean)}</td></tr>`;
-    return tools + `<div class="card"><div class="tbl-wrap"><table>
-      <thead><tr><th class="l" style="min-width:220px">รายการประเมิน</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>n</th><th>x̄</th><th>S.D.</th><th>ระดับ</th></tr></thead>
-      <tbody>${rows}</tbody></table></div></div>`;
-  }
   return tools + secs.map(sec => {
     const ss = s.sections.find(x => x.sec === sec);
     const list = s.item.filter(i => i.sec === sec).map(i => {
@@ -460,8 +574,53 @@ function tabItems(s) {
         <div class="counts">${[5, 4, 3, 2, 1].map(v => `<span><i class="b${v}"></i>${v}: ${i.freq[v]}</span>`).join("")}<span>S.D. ${f2(i.sd)}</span></div>
       </div>`;
     }).join("");
-    return `<div class="card"><div class="sec-head"><h3>${esc(CONFIG.SECTION_NAMES[sec] || "ส่วนที่ " + sec)}</h3>${ss ? `<span class="small">${s.item.some(i => i.sec === sec && i.kind !== "rate") ? "x̄ (ไม่รวมก่อน/หลัง) " : "x̄ "}<b>${f2(ss.mean)}</b> <span class="lvl">${level(ss.mean)}</span></span>` : `<span class="tag warn">ก่อน/หลัง ไม่นับในค่าเฉลี่ยรวม</span>`}</div>${list}</div>`;
+    const [ic, gc] = SEC_ICON[sec] || ["chart", "g3"];
+    return `<div class="card"><div class="sec-head"><h3><span class="sec-ic ${gc}">${icon(ic)}</span>${esc(CONFIG.SECTION_NAMES[sec] || "ส่วนที่ " + sec)}</h3>${ss ? `<span class="small">${s.item.some(i => i.sec === sec && i.kind !== "rate") ? "x̄ (ไม่รวมก่อน/หลัง) " : "x̄ "}<b>${f2(ss.mean)}</b> <span class="lvl">${level(ss.mean)}</span></span>` : `<span class="tag warn">ก่อน/หลัง ไม่นับในค่าเฉลี่ยรวม</span>`}</div>${list}</div>`;
   }).join("");
+}
+
+function tableData(s) {
+  const secs = [...new Set(s.item.map(i => i.sec))];
+  const out = [];
+  secs.forEach(sec => {
+    const ss = s.sections.find(x => x.sec === sec);
+    out.push({ type: "sec", label: CONFIG.SECTION_NAMES[sec] || "ส่วนที่ " + sec, ss });
+    s.item.filter(i => i.sec === sec).forEach(i => out.push({ type: "item", i }));
+  });
+  return out;
+}
+function tabTable(s) {
+  if (!s.recs.length) return `<div class="card empty">${ART_EMPTY}ยังไม่มีข้อมูล</div>`;
+  const heat = (c, n) => { const p = n ? c / n * 100 : 0; return c ? `style="background:color-mix(in srgb, var(--s3) ${Math.round(8 + p * .42)}%, transparent)"` : ""; };
+  let rows = "";
+  tableData(s).forEach(r => {
+    if (r.type === "sec") {
+      rows += `<tr class="sec"><td class="l stick" colspan="1">${esc(r.label)}</td><td colspan="6"></td><td>${r.ss ? f2(r.ss.mean) : "–"}</td><td>${r.ss ? f2(r.ss.sd) : "–"}</td><td>${r.ss ? level(r.ss.mean) : "ก่อน/หลัง"}</td></tr>`;
+    } else {
+      const i = r.i;
+      rows += `<tr><td class="l stick"><b class="code">${i.code}</b><span class="qt">${esc(i.text)}</span></td>${[5, 4, 3, 2, 1].map(v => `<td class="fq" ${heat(i.freq[v], i.n)}><b>${i.freq[v]}</b><small>${i.n ? (i.freq[v] / i.n * 100).toFixed(0) : 0}%</small></td>`).join("")}<td>${i.n}</td><td><b>${f2(i.mean)}</b></td><td>${f2(i.sd)}</td><td><span class="lvl">${level(i.mean)}</span></td></tr>`;
+    }
+  });
+  rows += `<tr class="tot"><td class="l stick">รวมทุกด้าน<br><small class="muted">ไม่รวมข้อ 1.1–1.2</small></td><td colspan="6"></td><td>${f2(s.mean)}</td><td>${f2(s.sd)}</td><td><span class="lvl">${level(s.mean)}</span></td></tr>`;
+  return `<div class="card">
+    <div class="tbl-head">
+      <div style="display:flex;gap:10px;align-items:center"><span class="sec-ic g3">${icon("chart")}</span><div><h3>ตารางแจกแจงความถี่รายข้อ</h3><div class="muted small">วิชาที่ ${esc(s.no || "–")} · ผู้ตอบ ${s.recs.length} คน · จำนวนคน (ร้อยละ)</div></div></div>
+      <div class="tbl-actions"><button class="tbtn" id="copyTbl">${icon("chat")} คัดลอก</button><button class="tbtn" id="dlTbl">${icon("book")} ดาวน์โหลด CSV</button></div>
+    </div>
+    <div class="hint small muted">← เลื่อนตารางซ้าย–ขวาได้</div>
+    <div class="tbl-wrap"><table class="freq">
+      <thead><tr><th class="l stick" rowspan="2">รายการประเมิน</th><th colspan="5">ระดับความคิดเห็น (คน / %)</th><th rowspan="2">n</th><th rowspan="2">x̄</th><th rowspan="2">S.D.</th><th rowspan="2">ระดับ</th></tr>
+      <tr><th>5<small>มากที่สุด</small></th><th>4<small>มาก</small></th><th>3<small>ปานกลาง</small></th><th>2<small>น้อย</small></th><th>1<small>น้อยที่สุด</small></th></tr></thead>
+      <tbody>${rows}</tbody></table></div></div>`;
+}
+function tableRowsPlain(s) {
+  const out = [["ข้อ", "รายการประเมิน", "5 มากที่สุด", "4 มาก", "3 ปานกลาง", "2 น้อย", "1 น้อยที่สุด", "n", "ค่าเฉลี่ย", "S.D.", "ระดับ"]];
+  tableData(s).forEach(r => {
+    if (r.type === "sec") out.push(["", r.label, "", "", "", "", "", "", r.ss ? f2(r.ss.mean) : "", r.ss ? f2(r.ss.sd) : "", r.ss ? level(r.ss.mean) : ""]);
+    else { const i = r.i; out.push([i.code, i.text, ...[5, 4, 3, 2, 1].map(v => i.freq[v]), i.n, f2(i.mean), f2(i.sd), level(i.mean)]); }
+  });
+  out.push(["", "รวมทุกด้าน (ไม่รวมข้อ 1.1–1.2)", "", "", "", "", "", "", f2(s.mean), f2(s.sd), level(s.mean)]);
+  return out;
 }
 
 function tabPeople(s, M) {
@@ -488,19 +647,19 @@ function tabPeople(s, M) {
 }
 
 function tabDemo(s) {
-  const fields = [["sex", "เพศ"], ["age", "อายุ"], ["edu", "การศึกษา"], ["pos", "ตำแหน่ง"]];
+  const fields = [["sex", "เพศ", "people", "g0"], ["age", "อายุ", "users", "g1"], ["edu", "การศึกษา", "book", "g2"], ["pos", "ตำแหน่ง", "target", "g3"]];
   const n = s.recs.length;
-  return `<div class="demo-grid">${fields.map(([k, label]) => {
+  return `<div class="demo-grid">${fields.map(([k, label, ic, gc]) => {
     const c = {}; s.recs.forEach(r => { const v = r[k] || "ไม่ระบุ"; c[v] = (c[v] || 0) + 1; });
     const arr = Object.entries(c).sort((a, b) => b[1] - a[1]);
-    return `<div class="card"><h3>${label}</h3>${arr.map(([v, x]) => `<div class="dbar" data-tip="${esc(v)}<br><b>${x} คน</b> (${(x / n * 100).toFixed(1)}%)"><span>${esc(v)}</span><span class="muted"><b style="color:var(--ink)">${x}</b> คน · ${(x / n * 100).toFixed(0)}%</span><div class="track"><div class="fill" style="width:${x / n * 100}%"></div></div></div>`).join("")}</div>`;
+    return `<div class="card"><h3 style="display:flex;align-items:center;gap:10px"><span class="sec-ic ${gc}">${icon(ic)}</span>${label}</h3>${arr.map(([v, x]) => `<div class="dbar" data-tip="${esc(v)}<br><b>${x} คน</b> (${(x / n * 100).toFixed(1)}%)"><span>${esc(v)}</span><span class="muted"><b style="color:var(--ink)">${x}</b> คน · ${(x / n * 100).toFixed(0)}%</span><div class="track"><div class="fill" style="width:${x / n * 100}%"></div></div></div>`).join("")}</div>`;
   }).join("")}</div>`;
 }
 
 function tabCmt(s) {
   const list = s.recs.filter(r => r.cmt);
-  if (!list.length) return `<div class="card empty">ยังไม่มีข้อคิดเห็น/ข้อเสนอแนะสำหรับวิชานี้</div>`;
-  return `<div class="card">${list.map(r => `<div class="c-item"><p>“${esc(r.cmt)}”</p><div class="muted small">ผู้ตอบคนที่ ${s.recs.indexOf(r) + 1} · ${esc([r.pos, r.time].filter(Boolean).join(" · "))}</div></div>`).join("")}</div>`;
+  if (!list.length) return `<div class="card empty">${ART_CHAT}ยังไม่มีข้อคิดเห็น/ข้อเสนอแนะสำหรับวิชานี้</div>`;
+  return `<div class="card"><div class="welcome" style="margin-bottom:6px">${ART_CHAT.replace('viewBox','style="width:84px" viewBox')}<div><h3>ข้อคิดเห็นจากผู้เข้าอบรม</h3><div class="muted small">${list.length} ความเห็น</div></div></div>${list.map(r => `<div class="c-item"><p>“${esc(r.cmt)}”</p><div class="muted small">ผู้ตอบคนที่ ${s.recs.indexOf(r) + 1} · ${esc([r.pos, r.time].filter(Boolean).join(" · "))}</div></div>`).join("")}</div>`;
 }
 
 function bindApp() {
@@ -509,7 +668,21 @@ function bindApp() {
     el.onclick = go; el.onkeydown = e => { if (e.key === "Enter") go(); };
   });
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.tab = b.dataset.t; writeHash(); render(); });
-  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { state.mode = b.dataset.m; render(); });
+  document.querySelectorAll("[data-t2]").forEach(b => b.onclick = () => { state.tab = b.dataset.t2; writeHash(); render(); });
+  const subj = state.model && state.model.subjects.find(x => x.key === state.view);
+  const cp = $("#copyTbl"), dl = $("#dlTbl");
+  if (cp && subj) cp.onclick = async () => {
+    const tsv = tableRowsPlain(subj).map(r => r.join("\t")).join("\n");
+    try { await navigator.clipboard.writeText(tsv); toast("คัดลอกตารางแล้ว วางใน Excel/Word ได้เลย"); }
+    catch (e) { toast("คัดลอกไม่สำเร็จ ลองใช้ดาวน์โหลด CSV"); }
+  };
+  if (dl && subj) dl.onclick = () => {
+    const csv = "\uFEFF" + tableRowsPlain(subj).map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `ความถี่รายข้อ_วิชาที่${subj.no || ""}.csv`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
   const se = $("#search");
   if (se) se.oninput = () => { state.q = se.value; const pos = se.selectionStart; render(); const n = $("#search"); n.focus(); n.setSelectionRange(pos, pos); };
 }
@@ -536,7 +709,46 @@ document.addEventListener("click", e => {
 addEventListener("scroll", () => { tip.classList.remove("show"); const bar = $(".chips-bar"); bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 0 && scrollY > 60); }, { passive: true });
 
 /* ---------- ดึงข้อมูลแบบเรียลไทม์ ---------- */
-let countdown = CONFIG.REFRESH_SECONDS, lastOK = null, loading = false, lastText = "";
+let countdown = CONFIG.REFRESH_SECONDS, lastOK = null, loading = false;
+
+/* ข้อมูลสะสม: Google ส่งไฟล์ CSV จากแคชหลายชุด บางครั้งได้ฉบับเก่ากลับมา
+   จึงรวมแถวที่เคยเห็นไว้ทั้งหมด → จำนวนข้อมูลมีแต่เพิ่ม ไม่ย้อนกลับ */
+const STORE_KEY = "evalDash:v1:" + CONFIG.CSV_URL;
+let HEADER = null; const ROWS = new Map();
+function rowKey(r) {
+  const at = n => { const i = HEADER.findIndex(h => h.trim().startsWith(n)); return i >= 0 ? (r[i] || "").trim() : ""; };
+  const k = [at("เวลาที่ส่ง") || at("Timestamp"), at("รหัสผู้ตอบ"), at("วิชาที่"), at("รายวิชา")].join("|");
+  return k.replace(/\|/g, "") ? k : r.join("\u0001");
+}
+const filled = r => r.filter(x => String(x).trim() !== "").length;
+function mergeRows(rows) {
+  if (!rows.length) return 0;
+  if (!HEADER || rows[0].length >= HEADER.length) HEADER = rows[0];
+  let added = 0;
+  rows.slice(1).forEach(r => {
+    const k = rowKey(r), old = ROWS.get(k);
+    if (!old) { ROWS.set(k, r); added++; }
+    else if (filled(r) > filled(old)) ROWS.set(k, r);
+  });
+  return added;
+}
+function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ h: HEADER, r: [...ROWS.values()] })); } catch (e) {} }
+function loadStore() {
+  try {
+    if (/[?&]reset\b/.test(location.search)) { localStorage.removeItem(STORE_KEY); return; }
+    const o = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (o && o.h) { HEADER = o.h; o.r.forEach(r => ROWS.set(rowKey(r), r)); }
+  } catch (e) {}
+}
+function rebuild() {
+  state.model = HEADER ? buildModel([HEADER, ...ROWS.values()]) : { items: [], subjects: [], total: 0, people: 0 };
+  render();
+}
+function toast(msg) {
+  const t = $("#toast"); t.innerHTML = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3500);
+}
+
 async function load(manual) {
   if (loading) return; loading = true;
   $("#refreshBtn").classList.add("spin");
@@ -546,11 +758,11 @@ async function load(manual) {
     if (!res.ok) throw new Error("HTTP " + res.status);
     const text = await res.text();
     if (/^\s*<!DOCTYPE|<html/i.test(text)) throw new Error("ลิงก์ไม่ใช่ไฟล์ CSV ที่เผยแพร่");
-    if (text !== lastText || !state.model) {
-      lastText = text;
-      const rows = parseCSV(text);
-      state.model = rows.length ? buildModel(rows) : { items: [], subjects: [], total: 0, people: 0 };
-      render();
+    const before = ROWS.size, hadModel = !!state.model;
+    const added = mergeRows(parseCSV(text));
+    if (added || !hadModel || ROWS.size !== before) {
+      rebuild(); saveStore();
+      if (hadModel && added) toast(`${icon("users")} มีแบบประเมินใหม่ +${added} ฉบับ`);
     }
     lastOK = new Date(); $("#dot").classList.remove("err");
     const b = $("#errBanner"); if (b) b.remove();
@@ -567,7 +779,7 @@ function tick(noDec) {
   if (!noDec) countdown--;
   if (countdown <= 0 && !document.hidden) { load(); return; }
   const t = lastOK ? lastOK.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "–";
-  $("#status").textContent = `สด · อัปเดต ${t} น. · รีเฟรชใน ${Math.max(countdown, 0)} วิ`;
+  $("#status").textContent = `สด · อัปเดต ${t} · อีก ${Math.max(countdown, 0)} วิ`;
 }
 setInterval(() => tick(), 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && countdown <= 0) load(); });
@@ -577,7 +789,7 @@ $("#title").textContent = CONFIG.TITLE; $("#subtitle").textContent = CONFIG.SUBT
 $("#formLink").href = CONFIG.FORM_URL;
 $("#refreshBtn").onclick = () => load(true);
 addEventListener("hashchange", () => { readHash(); render(); });
-readHash(); load();
+readHash(); loadStore(); if (HEADER) rebuild(); load();
 </script>
 </body>
 </html>
