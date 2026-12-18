@@ -4,33 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แดชบอร์ดผลการประเมินรายวิชา</title>
-<meta name="theme-color" content="#1b64be">
+<meta name="theme-color" content="#1b5a2a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    ธีมสี (สว่าง / มืด อัตโนมัติตามเครื่อง)
-   ระดับคะแนน 1–5 ใช้โทนน้ำเงินเดียว อ่อน → เข้ม (ผ่านการตรวจสอบสำหรับผู้มีภาวะตาบอดสี)
+   โทนเศรษฐกิจพอเพียง: เขียวท้องทุ่ง + ทองรวงข้าว + น้ำตาลดิน
+   ระดับคะแนน 1–5 ใช้โทนเขียวเดียว อ่อน → เข้ม (ผ่านการตรวจสอบสำหรับผู้มีภาวะตาบอดสี)
    ========================================================= */
 :root{
-  --page:#f4f6fa; --card:#ffffff; --ink:#191919; --ink2:#5f6670; --line:#e7e9ee; --axis:#c2c2c2;
-  --accent:#1b64be; --accent-soft:#e8f1fd; --accent-ink:#0f4a96;
+  --page:#f6f4ec; --card:#ffffff; --ink:#1d1f1a; --ink2:#666a5f; --line:#e8e5d8; --axis:#c2c2c2;
+  --accent:#2f7d3a; --accent-soft:#eaf4e4; --accent-ink:#1d5c28; --gold:#d99a1e; --gold-soft:#fbf1d8;
   --good:#006c10; --good-soft:#e6f4e8; --warn-soft:#fff4dd; --warn-ink:#8a5a00;
-  --s1:#84b9f3; --s2:#519ced; --s3:#257de0; --s4:#1b64be; --s5:#0f4a96;
+  --s1:#7cc480; --s2:#4fa95a; --s3:#2f8c3f; --s4:#1e6e31; --s5:#114f22;
   --t1:#0b0b0b; --t2:#0b0b0b; --t3:#ffffff; --t4:#ffffff; --t5:#ffffff;
-  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
-  --hero1:#0f4a96; --hero2:#257de0;
+  --shadow:0 1px 2px rgba(40,36,16,.05),0 4px 16px rgba(40,36,16,.07);
+  --hero1:#1b5a2a; --hero2:#5f8f2c;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --page:#0b0b0b; --card:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030; --axis:#474747;
-    --accent:#6aabf1; --accent-soft:#16263b; --accent-ink:#b6d5f8;
+    --page:#0d0e0b; --card:#1a1b17; --ink:#efefe8; --ink2:#a0a297; --line:#30322b; --axis:#474747;
+    --accent:#7cc683; --accent-soft:#17291a; --accent-ink:#b5e2b4; --gold:#f2c14e; --gold-soft:#2e2510;
     --good:#53c556; --good-soft:#142a17; --warn-soft:#2e2510; --warn-ink:#f2c45a;
-    --s1:#1757ac; --s2:#2370cd; --s3:#338ced; --s4:#6aabf1; --s5:#b6d5f8;
+    --s1:#1d6b2e; --s2:#2b8a3e; --s3:#45a854; --s4:#7cc683; --s5:#b5e2b4;
     --t1:#ffffff; --t2:#ffffff; --t3:#0b0b0b; --t4:#0b0b0b; --t5:#0b0b0b;
-    --shadow:0 0 0 1px #262626;
-    --hero1:#0e3d7e; --hero2:#1b64be;
+    --shadow:0 0 0 1px #2a2b25;
+    --hero1:#123d1c; --hero2:#3c5f1c;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -51,7 +52,7 @@ a{color:inherit}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,240,138,.6)}70%{box-shadow:0 0 0 8px rgba(94,240,138,0)}100%{box-shadow:0 0 0 0 rgba(94,240,138,0)}}
 .hero-btns{display:flex;gap:8px;margin-top:4px}
 .hbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
-.hbtn.solid{background:#fff;color:#0f4a96}
+.hbtn.solid{background:#fff;color:#1d5c28}
 .hbtn svg{width:16px;height:16px}
 .spin svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -213,22 +214,26 @@ footer .card{font-size:13px}
 .hero-main{display:flex;gap:10px;align-items:center}
 .hero-main .txt{flex:1;min-width:0}
 .hero h1{font-size:19.5px}
-.hero-art{flex:0 0 auto;width:108px;height:auto;margin:-6px -4px -6px 0;filter:drop-shadow(0 6px 14px rgba(0,0,30,.25))}
+.hero-art{flex:0 0 auto;width:122px;height:auto;margin:-6px -6px -10px 0;filter:drop-shadow(0 6px 14px rgba(10,30,0,.28))}
+.hero-field{position:absolute;left:0;right:0;bottom:0;width:100%;height:70px;z-index:0;pointer-events:none}
+.hero::before{background:radial-gradient(circle,rgba(255,214,102,.35),rgba(255,214,102,0) 70%)!important;width:320px!important;height:320px!important;right:-110px!important;top:-140px!important}
+.tagline{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:#fff3cf;opacity:.95}
+.tagline svg{width:16px;height:16px}
 @media (min-width:640px){.hero-art{width:210px}.hero h1{font-size:26px}}
 .hero-btns{margin-top:14px}
 .ico{width:20px;height:20px;flex:0 0 auto}
 .tile{position:relative;flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 14px -6px var(--g2)}
 .tile .ico{width:28px;height:28px}
 .tile .no{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--card);color:var(--accent-ink);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:var(--shadow)}
-.g0{--g1:#519ced;--g2:#1757ac}.g1{--g1:#2fc4a1;--g2:#00896d}.g2{--g1:#f6a45c;--g2:#d4561c}.g3{--g1:#9a86f0;--g2:#5a3fd0}.g4{--g1:#f08cb4;--g2:#c93b77}
+.g0{--g1:#6cbf6a;--g2:#25743a}.g1{--g1:#f2c14e;--g2:#c47f0a}.g2{--g1:#e48a5a;--g2:#a94a24}.g3{--g1:#4bb3a0;--g2:#1f7a6c}.g4{--g1:#b8916a;--g2:#7a5434}
 .kpi{position:relative;overflow:hidden}
 .kpi .k{padding-right:30px}
-.kpi .ki{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:10px;display:grid;place-items:center;background:var(--card);color:var(--accent)}
+.kpi .ki{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:10px;display:grid;place-items:center;background:var(--card);color:var(--gold)}
 .kpi .ki .ico{width:17px;height:17px}
 .sec-head h3{display:flex;align-items:center;gap:10px}
 .sec-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
 .sec-ic .ico{width:19px;height:19px}
-.ov-band{height:6px;border-radius:6px;margin:-4px 0 14px;background:linear-gradient(90deg,var(--g1),var(--g2));opacity:.9}
+.ov-band{height:5px;border-radius:5px;margin:-4px 0 14px;opacity:.9;background:linear-gradient(90deg,var(--g1),var(--g2))}
 .empty svg{width:170px;max-width:70%;margin:0 auto 10px;display:block}
 .welcome{display:flex;gap:14px;align-items:center}
 .welcome svg{flex:0 0 auto;width:92px}
@@ -242,51 +247,83 @@ footer .card{font-size:13px}
 <body>
 
 <header class="hero">
+  <svg class="hero-field" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 34 Q70 14 150 28 T300 22 T400 26 V70 H0Z" fill="#ffffff" opacity=".07"/>
+    <path d="M0 48 Q110 30 230 44 T400 38 V70 H0Z" fill="#0a2a10" opacity=".16"/>
+  </svg>
   <div class="wrap">
     <div class="hero-main">
       <div class="txt">
         <h1 id="title">แดชบอร์ดผลการประเมินรายวิชา</h1>
         <div class="sub" id="subtitle">โครงการอบรม · 22 ธันวาคม 2569</div>
+        <div class="tagline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg>พอประมาณ · มีเหตุผล · มีภูมิคุ้มกันที่ดี</div>
         <div class="live"><span class="dot" id="dot"></span><span id="status">กำลังโหลดข้อมูล…</span></div>
       </div>
-      <!-- ภาพประกอบ: วิทยากรบรรยาย + กระดานกราฟ + แบบประเมิน -->
+      <!-- ภาพประกอบเศรษฐกิจพอเพียง: เรือนไทย ท้องนา ต้นไม้งอกจากเหรียญออม โอ่งออมสิน -->
       <svg class="hero-art" viewBox="0 0 220 190" aria-hidden="true">
-        <ellipse cx="112" cy="176" rx="92" ry="9" fill="#0b2f63" opacity=".35"/>
-        <!-- กระดาน -->
-        <rect x="58" y="14" width="146" height="98" rx="12" fill="#fff"/>
-        <rect x="58" y="14" width="146" height="18" rx="12" fill="#dcebfd"/>
-        <rect x="58" y="24" width="146" height="8" fill="#dcebfd"/>
-        <circle cx="70" cy="23" r="3" fill="#f47230"/><circle cx="80" cy="23" r="3" fill="#f2a600"/><circle cx="90" cy="23" r="3" fill="#00b894"/>
-        <line x1="72" y1="98" x2="192" y2="98" stroke="#c2d6ee" stroke-width="2"/>
-        <rect x="78" y="74" width="16" height="24" rx="4" fill="#84b9f3"/>
-        <rect x="102" y="62" width="16" height="36" rx="4" fill="#519ced"/>
-        <rect x="126" y="52" width="16" height="46" rx="4" fill="#257de0"/>
-        <rect x="150" y="40" width="16" height="58" rx="4" fill="#1b64be"/>
-        <path d="M80 66 L110 54 L134 44 L170 32" fill="none" stroke="#f47230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="170" cy="32" r="4.5" fill="#f47230"/>
-        <rect x="128" y="112" width="6" height="40" fill="#cfe0f5"/>
-        <!-- คนบรรยาย -->
-        <path d="M22 176 L26 128 Q30 112 44 112 Q58 112 60 128 L64 176 Z" fill="#ffd166"/>
-        <path d="M56 124 Q70 112 86 96" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
-        <circle cx="88" cy="94" r="5" fill="#f3c7a6"/>
-        <circle cx="43" cy="96" r="14" fill="#f3c7a6"/>
-        <path d="M29 94 Q30 78 45 80 Q58 81 57 95 Q50 86 40 89 Q33 90 29 94Z" fill="#2b2b3d"/>
-        <rect x="30" y="140" width="26" height="4" rx="2" fill="#f2a600"/>
-        <!-- แบบประเมิน -->
-        <g transform="rotate(8 178 140)">
-          <rect x="150" y="104" width="58" height="72" rx="9" fill="#fff"/>
-          <rect x="166" y="99" width="26" height="11" rx="4" fill="#0f4a96"/>
-          <circle cx="163" cy="124" r="5.5" fill="#00b894"/><path d="M160.5 124 l2 2 l3.5 -4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          <rect x="173" y="121" width="26" height="5" rx="2.5" fill="#d7e3f2"/>
-          <circle cx="163" cy="141" r="5.5" fill="#00b894"/><path d="M160.5 141 l2 2 l3.5 -4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          <rect x="173" y="138" width="20" height="5" rx="2.5" fill="#d7e3f2"/>
-          <circle cx="163" cy="158" r="5.5" fill="#00b894"/><path d="M160.5 158 l2 2 l3.5 -4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          <rect x="173" y="155" width="24" height="5" rx="2.5" fill="#d7e3f2"/>
+        <defs>
+          <clipPath id="sceneClip"><rect x="3" y="3" width="214" height="184" rx="40"/></clipPath>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset="1" stop-color="#d7ecbf"/></linearGradient>
+        </defs>
+        <g clip-path="url(#sceneClip)">
+        <rect width="220" height="190" fill="url(#sky)"/>
+        <circle cx="160" cy="50" r="34" fill="#ffd166" opacity=".35"/>
+        <circle cx="160" cy="50" r="22" fill="#ffd166"/>
+        <path d="M140 22 q4 -4 8 0 q4 -4 8 0 M178 24 q3 -3 6 0 q3 -3 6 0" stroke="#5b6b3a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>
+        <path d="M0 118 Q40 90 84 106 T160 98 T220 106 V190 H0Z" fill="#a9cf7f" opacity=".55"/>
+        <!-- เรือนไทย -->
+        <g>
+          <rect x="24" y="104" width="3" height="28" fill="#6b4423"/><rect x="40" y="104" width="3" height="28" fill="#6b4423"/>
+          <rect x="58" y="104" width="3" height="28" fill="#6b4423"/><rect x="72" y="104" width="3" height="28" fill="#6b4423"/>
+          <rect x="18" y="102" width="62" height="5" rx="1.5" fill="#8c5a2b"/>
+          <rect x="24" y="78" width="50" height="25" fill="#e8bd86"/>
+          <g stroke="#c99560" stroke-width="1"><path d="M30 78v25M36 78v25M42 78v25M56 78v25M62 78v25M68 78v25"/></g>
+          <rect x="44" y="85" width="10" height="18" rx="1" fill="#8c5a2b"/>
+          <rect x="28" y="86" width="10" height="8" rx="1" fill="#6b4423"/><rect x="60" y="86" width="10" height="8" rx="1" fill="#6b4423"/>
+          <path d="M13 82 Q19 81 22 78 L49 40 L76 78 Q79 81 85 82 Z" fill="#a0522d"/>
+          <path d="M49 50 L67 76 H31 Z" fill="#c9733d"/>
+          <path d="M49 41 q-1 -8 5 -11 M13 82 q-4 -2 -4 -7 M85 82 q4 -2 4 -7" stroke="#a0522d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M46 107 L44 132 M54 107 L56 132 M45 114 H55 M44.5 121 H55.5 M44 128 H56" stroke="#6b4423" stroke-width="1.6"/>
         </g>
-        <!-- ดาว -->
-        <path d="M30 30 l3.5 7 7.5 1 -5.5 5 1.4 7.5 -6.9 -3.6 -6.9 3.6 1.4 -7.5 -5.5 -5 7.5 -1z" fill="#ffd166"/>
-        <path d="M14 66 l2 4 4.4.6 -3.2 3 .8 4.4 -4 -2.1 -4 2.1 .8 -4.4 -3.2 -3 4.4 -.6z" fill="#ffd166" opacity=".8"/>
-        <circle cx="210" cy="10" r="3" fill="#fff" opacity=".6"/><circle cx="46" cy="58" r="2.5" fill="#fff" opacity=".6"/>
+        <!-- ท้องนา -->
+        <path d="M0 130 Q60 119 112 127 T220 122 V190 H0Z" fill="#86b852"/>
+        <g stroke="#5f9234" stroke-width="2" fill="none" opacity=".75" stroke-linecap="round">
+          <path d="M0 148 Q80 136 220 144"/><path d="M0 164 Q90 152 220 160"/><path d="M0 180 Q100 169 220 177"/>
+        </g>
+        <!-- เหรียญออมงอกเป็นต้นไม้ -->
+        <g>
+          <ellipse cx="122" cy="140" rx="17" ry="5.5" fill="#c4850e"/><ellipse cx="122" cy="137" rx="17" ry="5.5" fill="#f2c14e"/>
+          <ellipse cx="122" cy="131" rx="17" ry="5.5" fill="#c4850e"/><ellipse cx="122" cy="128" rx="17" ry="5.5" fill="#f6cd5c"/>
+          <ellipse cx="122" cy="122" rx="17" ry="5.5" fill="#c4850e"/><ellipse cx="122" cy="119" rx="17" ry="5.5" fill="#ffd977"/>
+          <path d="M122 119 C121 104 123 92 122 76 M122 98 Q112 92 106 82 M123 92 Q133 86 138 78" stroke="#7a4a22" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="106" cy="74" r="15" fill="#3f8f36"/><circle cx="139" cy="72" r="14" fill="#3f8f36"/>
+          <circle cx="122" cy="60" r="20" fill="#4fa443"/><circle cx="114" cy="80" r="11" fill="#4fa443"/><circle cx="131" cy="80" r="11" fill="#3f8f36"/>
+          <circle cx="114" cy="54" r="6" fill="#6cbf55" opacity=".9"/><circle cx="100" cy="70" r="4" fill="#6cbf55" opacity=".9"/>
+          <g fill="#ffd166" stroke="#c4850e" stroke-width="1.2"><circle cx="128" cy="66" r="4.2"/><circle cx="108" cy="78" r="3.8"/><circle cx="142" cy="74" r="3.8"/></g>
+        </g>
+        <!-- โอ่งออมสิน -->
+        <g>
+          <path d="M174 126 Q164 146 172 162 Q186 171 200 162 Q208 146 198 126 Z" fill="#a0522d"/>
+          <path d="M170 140 Q186 146 202 140" stroke="#7a3a1e" stroke-width="2" fill="none"/>
+          <path d="M175 150 q4 -4 8 0 q4 -4 8 0 q4 -4 8 0" stroke="#d9a066" stroke-width="1.6" fill="none"/>
+          <rect x="175" y="120" width="22" height="8" rx="3" fill="#8a4424"/>
+          <rect x="182" y="122" width="8" height="2.4" rx="1.2" fill="#3a1c0e"/>
+          <circle cx="186" cy="106" r="6.5" fill="#ffd166" stroke="#c4850e" stroke-width="1.4"/>
+          <path d="M186 103.5v5" stroke="#c4850e" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M178 94 l2 4 M186 90 v5 M194 94 l-2 4" stroke="#c4850e" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+        </g>
+        <!-- รวงข้าว -->
+        <g stroke="#6b8f2a" stroke-width="1.8" fill="none" stroke-linecap="round">
+          <path d="M92 190 Q90 170 100 152"/><path d="M98 190 Q99 172 110 160"/><path d="M150 190 Q152 172 146 156"/><path d="M156 190 Q160 174 158 162"/>
+        </g>
+        <g fill="#e9b949">
+          <ellipse cx="100" cy="153" rx="2.2" ry="4" transform="rotate(30 100 153)"/><ellipse cx="97" cy="159" rx="2.2" ry="4" transform="rotate(25 97 159)"/><ellipse cx="95" cy="165" rx="2.2" ry="4" transform="rotate(20 95 165)"/>
+          <ellipse cx="110" cy="161" rx="2.2" ry="4" transform="rotate(40 110 161)"/><ellipse cx="106" cy="166" rx="2.2" ry="4" transform="rotate(35 106 166)"/>
+          <ellipse cx="146" cy="157" rx="2.2" ry="4" transform="rotate(-20 146 157)"/><ellipse cx="148" cy="163" rx="2.2" ry="4" transform="rotate(-15 148 163)"/>
+          <ellipse cx="158" cy="163" rx="2.2" ry="4" transform="rotate(5 158 163)"/><ellipse cx="159" cy="169" rx="2.2" ry="4" transform="rotate(5 159 169)"/>
+        </g>
+        </g>
+        <rect x="3" y="3" width="214" height="184" rx="40" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
       </svg>
     </div>
     <div class="hero-row">
@@ -367,15 +404,17 @@ const P = {
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
   chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
-  people: '<circle cx="12" cy="7" r="3.5"/><path d="M5 20c.7-4 3.3-6 7-6s6.3 2 7 6"/>'
+  people: '<circle cx="12" cy="7" r="3.5"/><path d="M5 20c.7-4 3.3-6 7-6s6.3 2 7 6"/>',
+  sprout: '<path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+  home: '<path d="M2.5 11.5L12 3l9.5 8.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'
 };
 const icon = (n, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.book}</svg>`;
-const SUBJ_ICONS = ["coins", "compass", "target", "bulb", "chart", "book", "people"];
+const SUBJ_ICONS = ["coins", "compass", "sprout", "home", "target", "bulb", "chart"];
 const SEC_ICON = { "1": ["support", "g1"], "2": ["book", "g0"], "3": ["speaker", "g2"] };
 const subjTile = (s, i) => `<div class="tile g${i % 5}">${icon(SUBJ_ICONS[i % SUBJ_ICONS.length])}<span class="no">${esc(s.no || i + 1)}</span></div>`;
 const ART_EMPTY = `<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="138" rx="70" ry="7" fill="var(--line)"/><circle cx="100" cy="70" r="62" fill="var(--accent-soft)"/><rect x="66" y="26" width="68" height="94" rx="10" fill="var(--card)" stroke="var(--s2)" stroke-width="2"/><rect x="84" y="19" width="32" height="14" rx="5" fill="var(--s4)"/><g fill="var(--line)"><rect x="92" y="50" width="30" height="6" rx="3"/><rect x="92" y="72" width="24" height="6" rx="3"/><rect x="92" y="94" width="28" height="6" rx="3"/></g><g fill="none" stroke="var(--s3)" stroke-width="2.5"><rect x="76" y="47" width="11" height="11" rx="3"/><rect x="76" y="69" width="11" height="11" rx="3"/><rect x="76" y="91" width="11" height="11" rx="3"/></g><circle cx="150" cy="34" r="5" fill="#f2a600"/><circle cx="46" cy="96" r="4" fill="#00b894"/></svg>`;
 const ART_CHAT = `<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="138" rx="70" ry="7" fill="var(--line)"/><circle cx="100" cy="72" r="62" fill="var(--accent-soft)"/><path d="M48 40h76a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H78l-18 14v-14H48a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="var(--s3)"/><g fill="#fff" opacity=".9"><rect x="52" y="56" width="58" height="6" rx="3"/><rect x="52" y="70" width="40" height="6" rx="3"/></g><path d="M150 66h-36a8 8 0 0 0-8 8v24a8 8 0 0 0 8 8h22l14 11v-11a8 8 0 0 0 8-8V74a8 8 0 0 0-8-8z" fill="var(--card)" stroke="var(--s2)" stroke-width="2"/><g fill="var(--s2)"><circle cx="122" cy="86" r="3.5"/><circle cx="134" cy="86" r="3.5"/><circle cx="146" cy="86" r="3.5"/></g></svg>`;
-const ART_WELCOME = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--accent-soft)"/><circle cx="34" cy="40" r="10" fill="#f3c7a6"/><path d="M18 78c1-12 7-20 16-20s15 8 16 20z" fill="var(--s3)"/><circle cx="66" cy="44" r="9" fill="#e0ad87"/><path d="M52 80c1-11 6-18 14-18s13 7 14 18z" fill="#00b894"/><path d="M70 14l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#f2a600"/><circle cx="22" cy="22" r="3" fill="#f47230"/></svg>`;
+const ART_WELCOME = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--accent-soft)"/><circle cx="78" cy="22" r="7" fill="#f2c14e"/><path d="M50 62 C50 50 50 44 50 34" stroke="var(--s4)" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M50 48 C38 48 30 40 28 30 C40 29 49 36 50 48Z" fill="var(--s2)"/><path d="M50 41 C60 39 68 31 70 21 C58 21 51 29 50 41Z" fill="var(--s3)"/><ellipse cx="50" cy="80" rx="18" ry="5.5" fill="#c4850e"/><ellipse cx="50" cy="77" rx="18" ry="5.5" fill="#f2c14e"/><ellipse cx="50" cy="71" rx="18" ry="5.5" fill="#c4850e"/><ellipse cx="50" cy="68" rx="18" ry="5.5" fill="#f6cd5c"/><ellipse cx="50" cy="62" rx="18" ry="5.5" fill="#c4850e"/><ellipse cx="50" cy="59" rx="18" ry="5.5" fill="#ffd977"/><path d="M50 59 C50 55 50 52 50 48" stroke="var(--s4)" stroke-width="3.2" stroke-linecap="round"/></svg>`;
 
 /* ---------- ตัวช่วย ---------- */
 const $ = s => document.querySelector(s);
